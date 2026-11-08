@@ -1,67 +1,64 @@
 import Bio from '@/components/Bio';
 import ButtonLink from '@/components/ButtonLink';
-import Experience from '@/components/Experience';
 import FeaturedProject from '@/components/FeaturedProject';
 import Hero from '@/components/Hero';
+import NoteList from '@/components/NoteList';
 import PageLayout from '@/components/PageLayout';
 import Projects from '@/components/Projects';
-import SectionHeading from '@/components/SectionHeading';
 import Skills from '@/components/Skills';
 import homeData from '@/data/home.json';
 import metaData from '@/data/metadata.json';
 import resumeData from '@/data/resume.json';
 import { NOTES_ENABLED } from '@/lib/flags';
-import { entryCount, getNotes } from '@/lib/notes';
-import { shortSha } from '@/lib/sha';
-import Link from 'next/link';
+import { getNotes } from '@/lib/notes';
 
-const LATEST_NOTES = 3;
+const LATEST_NOTES = 4;
 
 export default function Home() {
   const { hero, bio, projects, featuredProject } = homeData;
-  const { skills, experience } = resumeData;
+  const { skills, experience, personalInfo } = resumeData;
+  const { labels, author } = metaData;
   const page = metaData.home;
   const notes = getNotes();
-  const head = shortSha(`${hero.name}${experience[0]?.startDate ?? ''}`);
+  const latest = experience[0];
+  const since = experience.reduce((min, exp) => (exp.startDate < min ? exp.startDate : min), latest?.startDate ?? '').slice(0, 4);
+  const facts = [
+    latest && { label: labels.role, value: `${latest.position} @ ${latest.company}` },
+    { label: labels.based, value: personalInfo.location },
+    since && { label: labels.since, value: since },
+    ...page.facts,
+  ].filter((fact) => !!fact);
 
   return (
-    <PageLayout branch={page.branch}>
-      <Hero title={`${page.heroTitle} · ${head}`} name={hero.name}>
-        <p>{hero.slogan}</p>
+    <PageLayout>
+      <Hero prompt={page.prompt} title={hero.name} full>
+        <p className="lab label">{hero.title.toLowerCase()}</p>
+        <div className="main sub items-end gap-y-8">
+          <div className="flex flex-col items-start gap-7 lg:col-span-5">
+            <p className="text-lead max-w-[22em]">{hero.slogan}</p>
+            <div className="flex w-full flex-wrap items-center gap-x-7 gap-y-5">
+              <ButtonLink href="/resume">{page.experienceLink}</ButtonLink>
+              <a href={`mailto:${author.email}`} className="link tap-target">
+                {author.email}
+              </a>
+            </div>
+          </div>
+          <dl className="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-2.5 gap-x-1 font-mono text-sm lg:col-span-4">
+            {facts.map((fact) => (
+              <div key={fact.label} className="contents">
+                <dt className="text-mono-text-muted">{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Hero>
 
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <Experience experience={experience.slice(0, 1)} compact heading={page.experienceHeading} />
-        <div className="mt-6">
-          <ButtonLink href="/resume">{page.experienceLink}</ButtonLink>
-        </div>
-      </section>
-
       <Bio bio={bio} />
-      <Skills skills={skills} columns={2} />
+      <Skills skills={skills} />
       <FeaturedProject {...featuredProject} />
       <Projects projects={projects} />
-
-      {NOTES_ENABLED && (
-        <section className="mx-auto max-w-6xl px-6 py-12">
-          <SectionHeading className="mb-5" meta={entryCount(notes.length)}>
-            {page.notesHeading}
-          </SectionHeading>
-          <ul className="text-sm leading-loose">
-            {notes.slice(0, LATEST_NOTES).map((note) => (
-              <li key={note.slug}>
-                <Link href={`/notes/${note.slug}`} className="group flex flex-wrap items-baseline gap-x-4 py-1 pointer-coarse:py-2">
-                  <span className="text-sha max-sm:hidden">{shortSha(note.slug)}</span>
-                  <time dateTime={note.date} className="text-mono-text-muted">
-                    {note.date}
-                  </time>
-                  <span className="group-hover:text-accent transition">{note.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {NOTES_ENABLED && <NoteList heading={metaData.sections.notes} notes={notes.slice(0, LATEST_NOTES)} total={notes.length} />}
     </PageLayout>
   );
 }

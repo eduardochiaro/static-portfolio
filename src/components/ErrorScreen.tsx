@@ -1,4 +1,4 @@
-import Typewriter from '@/components/Typewriter';
+import LogoIcon from '@/components/icons/Logo';
 import type { ReactNode } from 'react';
 
 type ErrorScreenProps = {
@@ -9,12 +9,15 @@ type ErrorScreenProps = {
 
 export default function ErrorScreen({ code, message, children }: ErrorScreenProps) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6">
-      <h1 className="mb-4 text-6xl font-semibold tracking-tight">
-        <Typewriter text={code} className="text-accent" />
+    <div className="wrap flex min-h-svh flex-col justify-center gap-8">
+      <LogoIcon className="fill-mono-text h-[25px] w-[30px]" aria-hidden="true" />
+      <h1 className="heavy text-display">
+        <span className="mask-line">
+          <span className="cursor">{code}</span>
+        </span>
       </h1>
-      <p className="text-mono-text-muted mb-8 text-base">{message}</p>
-      {children}
+      <p className="text-lead fade-up max-w-[30ch]">{message}</p>
+      <div className="fade-up">{children}</div>
     </div>
   );
 }

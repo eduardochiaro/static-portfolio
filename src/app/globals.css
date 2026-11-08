@@ -5,44 +5,148 @@
 @source not '../../standalone';
 
 @theme inline {
-  --color-mono-bg: #17150f;
-  --color-mono-card: #201d17;
-  --color-mono-text: #eae7e2;
-  --color-mono-text-muted: #bdb6ab;
-  --color-mono-border: #38332b;
-  --color-mono-rule: #2b2721;
-
-  /* Diff green — the "pop" color */
+  /* Ink on warm black, one signal colour */
+  --color-mono-bg: #0e0d0b;
+  --color-mono-card: #171613;
+  --color-mono-text: #f2f1ed;
+  --color-mono-text-muted: #a39d93;
+  --color-mono-faint: #858077;
+  --color-mono-border: #2e2c28;
   --color-accent: #7ddb9f;
 
-  /* Gold, reserved for commit shas on notes */
-  --color-sha: #c9a227;
+  /* One superfamily: Display for names and titles, Text for prose, Mono for labels, dates and code */
+  --font-display: var(--font-red-hat-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-red-hat-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
 
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-sans: var(--font-ibmplex-sans), ui-sans-serif, system-ui, sans-serif;
+  --text-lead: clamp(1.3125rem, 1.15rem + 0.5vw, 1.625rem);
+  --text-lead--line-height: 1.4;
+  --text-title: clamp(1.625rem, 1.4rem + 0.6vw, 2rem);
+  --text-title--line-height: 1.15;
+  --text-head: clamp(3.5rem, 7vw, 7rem);
+  --text-head--line-height: 0.9;
+  --text-display: clamp(3rem, 9vw, 9rem);
+  --text-display--line-height: 0.92;
+  --text-hero: clamp(4rem, 13vw, 13rem);
+  --text-hero--line-height: 0.86;
 }
 
-/* Anchors and keyboard focus land clear of the fixed header */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 2rem;
   /* Native scrollbars, form controls, and UA surfaces render dark to match the single theme */
   color-scheme: dark;
   scrollbar-color: --theme(--color-mono-border) --theme(--color-mono-bg);
 }
 
 ::selection {
-  @apply bg-accent/25 text-mono-text;
+  @apply bg-accent text-mono-bg;
 }
 
-/* Keyboard focus in the diff green; mouse and touch focus stay quiet */
 :focus-visible {
-  @apply outline-accent outline-2 outline-offset-2;
+  @apply outline-accent outline-2 outline-offset-4;
 }
 
 body {
-  @apply bg-mono-bg text-mono-text font-mono antialiased;
+  @apply bg-mono-bg text-mono-text font-sans text-lg leading-[1.55] antialiased;
   /* Long URLs and unbroken strings wrap instead of pushing the page sideways */
   overflow-wrap: break-word;
+}
+
+/* The page container: 64px margins on desktop, one 20px left edge on a phone */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/*
+ * The grid. 12 columns from lg: `lab` (cols 1–3) holds labels and dates, `main` (cols 4–12) holds
+ * everything else, and `sub` splits main into 9 tracks that line up with the page's own.
+ * Below lg everything stacks on one left edge.
+ */
+@utility row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.75rem;
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 0;
+  }
+}
+
+@utility lab {
+  @media (width >= 64rem) {
+    grid-column: 1 / 4;
+  }
+}
+
+@utility main {
+  @media (width >= 64rem) {
+    grid-column: 4 / 13;
+  }
+}
+
+@utility sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 2rem;
+  @media (width >= 64rem) {
+    padding-block: 4rem;
+  }
+}
+
+/* Mono label: file names, dates, metadata */
+@utility label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-mono-text-muted);
+}
+
+/* The E's top bar, small: marks section labels (ink) and the current item (signal) */
+@utility bar {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 0.25rem;
+  background: var(--color-mono-text);
+}
+
+/* Display type: the logo's weight, tight */
+@utility heavy {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+/* Secondary action: mono with a signal underline */
+@utility link {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  padding-bottom: 3px;
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+  transition: color 0.2s;
+  &:hover {
+    color: var(--color-accent);
+  }
 }
 
 /*
@@ -56,112 +160,86 @@ body {
   }
 }
 
-/*
- * Typewriter. Characters are visible by default; each is hidden only until its delay passes.
- * The caret rides on whichever character was typed last: solid while typing, then blinks
- * four times (under WCAG 2.2.2's 5s) and rests solid. The first character's ::before is the
- * caret waiting before the first keystroke.
- */
-.tw-char {
-  --tw-at: calc(350ms + var(--i) * 110ms);
-  position: relative;
-  animation: tw-hide 1ms backwards var(--tw-at);
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 0.6ch;
-    height: 1em;
-    margin-left: 0.125rem;
-    translate: 0 -50%;
-    background: currentColor;
-    visibility: visible;
-    opacity: 0;
-  }
-  &::after {
-    left: 100%;
-    animation: tw-caret 110ms var(--tw-at);
-  }
-  &:first-child::before {
-    left: 0;
-    animation: tw-caret 350ms;
-  }
-  &:last-child::after {
-    opacity: 1;
-    animation:
-      tw-hide 1ms backwards var(--tw-at),
-      blink 1.1s step-end var(--tw-at) 4;
+/* The E's bar again, as a terminal cursor after a title. The only loop on the page. */
+.cursor::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.085em;
+  margin-left: 0.08em;
+  background: var(--color-accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Masked headline: each line rises from behind its own baseline. Text is in the HTML and visible without CSS animation. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  > span {
+    display: block;
+    animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both calc(100ms + var(--i, 0) * 110ms);
   }
 }
 
-/* Visibility, not opacity: the carets opt back in with `visibility: visible` while the glyph stays hidden */
-@keyframes tw-hide {
-  from,
-  to {
-    visibility: hidden;
-  }
+.fade-up {
+  animation: fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both 450ms;
 }
 
-@keyframes tw-caret {
-  from,
-  to {
-    opacity: 1;
+/* Section parts drift up as they scroll in. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
   }
 }
 
 @keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
   50% {
     opacity: 0;
   }
 }
 
-/* Branch pill dot: a couple of pulses on checkout, then it rests lit */
-.pulse-dot {
-  animation: pulse 2.4s ease-in-out 2;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(0.8);
+@keyframes rise {
+  from {
+    transform: translateY(105%);
   }
 }
 
-/* Reduced motion: the name is there at once with a steady caret, the dot sits lit. Color transitions stay. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tw-char,
-  .tw-char::after,
-  .tw-char:first-child::before,
-  .tw-char:last-child::after,
-  .pulse-dot {
+  .cursor::after,
+  .mask-line > span,
+  .fade-up,
+  .reveal {
     animation: none;
   }
 }
 
-/* Rendered markdown for field notes — prose in the sans cut, chrome stays mono */
+/* Rendered markdown for field notes — prose in Red Hat Text, headings in Display, code in Mono */
 .note-body {
-  @apply text-mono-text font-sans text-lg leading-relaxed;
+  @apply text-[1.1875rem] leading-[1.65];
+  > :first-child {
+    @apply mt-0;
+  }
   h2 {
-    @apply text-mono-text mt-11 mb-4 font-mono text-2xl font-semibold tracking-tight;
+    @apply font-display text-title mt-12 mb-4 font-bold tracking-[-0.02em] lg:mt-16;
   }
   h3 {
-    @apply mt-8 mb-3 font-mono text-xl font-semibold tracking-tight;
+    @apply font-display mt-10 mb-3 text-2xl leading-tight font-bold tracking-tight;
   }
   p {
     @apply mb-6;
   }
   a {
-    @apply text-accent underline underline-offset-4;
+    @apply hover:text-accent shadow-[inset_0_-2px_0_var(--color-accent)] transition-colors;
   }
   ul,
   ol {
@@ -174,39 +252,39 @@ body {
     @apply list-decimal;
   }
   li {
-    @apply mb-2.5;
+    @apply marker:text-accent mb-2.5;
   }
   code {
-    @apply bg-mono-card rounded-xs px-1.5 py-0.5 font-mono text-[0.85em];
+    @apply bg-mono-card px-1.5 py-0.5 font-mono text-[0.88em];
   }
   pre {
-    @apply bg-mono-card border-mono-border mb-6 overflow-x-auto rounded border p-4 font-mono text-sm leading-loose;
+    @apply bg-mono-card my-10 overflow-x-auto p-6 font-mono text-[0.9375rem] leading-[1.8];
     code {
-      @apply bg-transparent p-0 text-sm;
+      @apply bg-transparent p-0 text-[0.9375rem];
     }
   }
   blockquote {
-    @apply border-accent text-accent my-10 border-l-2 py-1 pl-5 font-mono text-lg leading-relaxed;
+    @apply border-accent font-display my-12 border-l-[6px] py-1 pl-7 text-[1.75rem] leading-[1.3] font-bold tracking-[-0.015em];
     p {
       @apply mb-0;
     }
   }
   hr {
-    @apply border-mono-border my-8;
+    @apply bg-mono-text my-12 h-1 w-6 border-0;
   }
   img {
-    @apply border-mono-border mb-6 max-w-full rounded border;
+    @apply mb-6 max-w-full;
   }
   /* Block + overflow so a wide table scrolls inside the column instead of the page */
   table {
-    @apply mb-6 block border-collapse overflow-x-auto font-mono text-sm;
+    @apply mb-6 block border-collapse overflow-x-auto text-base;
   }
   th,
   td {
     @apply border-mono-border border px-3 py-2 text-left;
   }
   th {
-    @apply bg-mono-card font-semibold;
+    @apply bg-mono-card font-medium;
   }
 }
 

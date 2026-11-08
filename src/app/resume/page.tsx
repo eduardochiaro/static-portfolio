@@ -4,7 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import Awards from '@/components/resume/Awards';
 import Contributions from '@/components/resume/Contributions';
 import Languages from '@/components/resume/Languages';
-import Skills from '@/components/Skills';
+import SkillLevels from '@/components/resume/SkillLevels';
 import metaData from '@/data/metadata.json';
 import resumeData from '@/data/resume.json';
 import { getContributions } from '@/lib/github';
@@ -18,46 +18,54 @@ export const metadata: Metadata = {
 
 export default async function Resume() {
   const { personalInfo, skills, summary, experience, languages, awards } = resumeData;
+  const { labels, a11y } = metaData;
   const page = metaData.resume;
   const contributions = await getContributions(personalInfo.github.split('/').pop() ?? '');
-  const since = experience.reduce((min, exp) => (exp.startDate < min ? exp.startDate : min), experience[0]?.startDate ?? '').slice(0, 4);
+  const contact = [
+    { label: labels.mail, value: personalInfo.email, href: `mailto:${personalInfo.email}` },
+    { label: labels.based, value: personalInfo.location },
+    { label: labels.code, value: personalInfo.github, href: `https://${personalInfo.github}` },
+    { label: labels.work, value: personalInfo.linkedin, href: `https://${personalInfo.linkedin}` },
+  ];
 
   return (
-    <PageLayout section={page.section} branch={page.branch}>
-      <Hero title={`${page.heroTitle}${since}`} name={page.heroName}>
-        <p className="text-mono-text mb-3">{personalInfo.role}</p>
-        <h2 className="text-mono-text mb-3 text-3xl font-bold sm:text-5xl">{personalInfo.name}</h2>
-        <p>{summary}</p>
+    <PageLayout current="/resume">
+      <Hero prompt={page.prompt} title={page.heroName}>
+        <div className="lab font-mono text-sm leading-[1.7]">
+          <p>{personalInfo.name}</p>
+          <p className="text-mono-text-muted">{personalInfo.role}</p>
+        </div>
+        <div className="main sub gap-y-8">
+          <p className="text-lead lg:col-span-6">{summary}</p>
+          <dl className="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-2 font-mono text-sm lg:col-span-9">
+            {contact.map(({ label, value, href }) => (
+              <div key={label} className="contents">
+                <dt className="text-mono-text-muted">{label}</dt>
+                <dd>
+                  {href ? (
+                    <a
+                      href={href}
+                      className="hover:text-accent tap-target transition-colors"
+                      {...(href.startsWith('https') && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                      {value}
+                      {href.startsWith('https') && <span className="sr-only"> {a11y.newTab}</span>}
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Hero>
 
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="border-mono-border text-mono-text-muted flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm pointer-coarse:gap-y-6">
-          <a href={`mailto:${personalInfo.email}`} className="hover:text-accent tap-target transition">
-            {personalInfo.email}
-          </a>
-          <span>{personalInfo.location}</span>
-          <a href={`https://${personalInfo.github}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent tap-target transition">
-            {personalInfo.github}
-            <span className="sr-only"> {metaData.a11y.newTab}</span>
-          </a>
-          <a href={`https://${personalInfo.linkedin}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent tap-target transition">
-            {personalInfo.linkedin}
-            <span className="sr-only"> {metaData.a11y.newTab}</span>
-          </a>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-14 px-6 md:flex-row">
-        <div className="md:w-2/3">
-          <Experience experience={experience} compact />
-        </div>
-        <aside className="md:w-1/3">
-          <Skills skills={skills} small />
-          <Languages languages={languages} />
-          <Awards awards={awards} />
-          <Contributions data={contributions} />
-        </aside>
-      </div>
+      <Experience experience={experience} compact />
+      <SkillLevels skills={skills} />
+      <Languages languages={languages} />
+      <Awards awards={awards} />
+      <Contributions data={contributions} />
     </PageLayout>
   );
 }

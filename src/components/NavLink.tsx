@@ -4,17 +4,15 @@ type NavLinkProps = {
   readonly href: string;
   readonly label: string;
   readonly active?: boolean;
-  readonly onClick?: () => void;
-  readonly className?: string;
 };
 
-export default function NavLink({ href, label, active = false, onClick, className = '' }: NavLinkProps) {
+// The current page carries the signal underline, like every secondary link.
+export default function NavLink({ href, label, active = false }: NavLinkProps) {
   return (
     <Link
       href={href}
-      onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      className={`text-sm lowercase transition ${active ? 'text-accent' : 'text-mono-text-muted hover:text-accent active:text-accent'} ${className}`}
+      className={`tap-target hover:text-accent transition-colors ${active ? 'text-mono-text pb-[3px] shadow-[inset_0_-2px_0_var(--color-accent)]' : ''}`}
     >
       {label}
     </Link>

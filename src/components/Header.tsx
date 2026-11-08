@@ -1,91 +1,35 @@
-'use client';
-
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import Clock from '@/components/Clock';
 import NavLink from '@/components/NavLink';
-import LogoIcon from './icons/Logo';
-import { MenuIcon, XIcon } from './icons/ui';
+import LogoIcon from '@/components/icons/Logo';
+import metaData from '@/data/metadata.json';
+import Link from 'next/link';
 
 type HeaderProps = {
-  readonly logo: string;
   readonly pages: readonly { name: string; path: string }[];
-  readonly section?: string;
-  readonly branch?: string;
-  readonly a11y: Record<'mainNav' | 'mobileNav' | 'openMenu' | 'closeMenu', string>;
+  /** Path of the current section, e.g. "/resume" */
+  readonly current?: string;
 };
 
-export default function Header({ logo, pages, section, branch, a11y }: HeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Close mobile menu on Escape key
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+// Logo in the label column, mono nav in the main column. Three short words fit a phone, so no menu.
+export default function Header({ pages, current }: HeaderProps) {
+  const { header, a11y } = metaData;
 
   return (
-    <header className="border-mono-border bg-mono-card/85 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3.5 text-sm">
-          <Link href="/" className="tap-target flex items-center gap-3.5">
-            <LogoIcon className="fill-mono-text size-5" />
-            <span className="text-mono-text-muted">{logo}</span>
-          </Link>
-          {branch && (
-            <span className="border-mono-border text-accent inline-flex items-center gap-2 rounded-full border px-3 py-0.5 text-xs max-sm:hidden">
-              {/* Keyed so the pulse replays on every branch switch, like a fresh checkout */}
-              <span key={branch} className="bg-accent pulse-dot size-1.5 rounded-full" />
-              {branch}
-            </span>
-          )}
-        </div>
-        <nav aria-label={a11y.mainNav} className="flex items-center gap-6 text-sm">
+    <header className="wrap row py-7 max-lg:flex max-lg:items-center max-lg:justify-between lg:items-center">
+      <Link href="/" className="lab tap-target group flex w-fit items-center gap-3" aria-label={`${header.title}, ${a11y.home}`}>
+        <LogoIcon className="fill-mono-text group-hover:fill-accent h-[25px] w-[30px] shrink-0 transition-colors" aria-hidden="true" />
+        <span className="font-display text-lg font-bold tracking-[-0.01em] max-lg:hidden">{header.logo}</span>
+      </Link>
+      <nav aria-label={a11y.mainNav} className="main text-mono-text-muted flex items-center justify-between font-mono text-sm">
+        <span className="flex gap-5 lg:gap-7">
           {pages.map((page) => (
-            <NavLink
-              key={page.name}
-              href={page.path}
-              label={page.name}
-              active={section?.toLowerCase() === page.name.toLowerCase()}
-              className="tap-target max-sm:hidden"
-            />
+            <NavLink key={page.path} href={page.path} label={page.name} active={current === page.path} />
           ))}
-
-          {/* Mobile menu toggle */}
-          <button
-            className="-my-1.5 -mr-1.5 flex size-11 items-center justify-center transition sm:hidden"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? a11y.closeMenu : a11y.openMenu}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav"
-          >
-            {mobileMenuOpen ? <XIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
-          </button>
-        </nav>
-      </div>
-
-      {/* Mobile navigation menu */}
-      {mobileMenuOpen && (
-        <nav id="mobile-nav" aria-label={a11y.mobileNav} className="border-mono-border border-t sm:hidden">
-          <div className="flex flex-col px-6 py-5">
-            {pages.map((page) => (
-              <NavLink
-                key={page.name}
-                href={page.path}
-                label={page.name}
-                active={section?.toLowerCase() === page.name.toLowerCase()}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-3"
-              />
-            ))}
-          </div>
-        </nav>
-      )}
+        </span>
+        <span className="max-lg:hidden">
+          <Clock place={header.place} timeZone={header.timeZone} />
+        </span>
+      </nav>
     </header>
   );
 }

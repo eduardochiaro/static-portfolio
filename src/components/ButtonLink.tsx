@@ -9,16 +9,21 @@ type ButtonLinkProps = {
   readonly target?: string;
 };
 
-const BASE_CLASSES =
-  'border-mono-border text-mono-text-muted bg-mono-bg hover:border-accent hover:text-accent active:border-accent active:text-accent pointer-coarse:min-h-11 inline-flex items-center gap-2 rounded-xs border px-4 py-2 text-xs transition';
+// The E's bar as a button: flat, square, mono label, ink fill, signal on hover, full width on a phone.
+// Shared with the error pages' retry <button>.
+export const BUTTON_CLASSES =
+  'inline-flex min-h-12 items-center justify-between gap-7 bg-mono-text px-[18px] font-mono text-[0.9375rem] font-medium text-mono-bg transition-[background-color,translate] duration-200 hover:bg-accent active:translate-y-px max-sm:w-full';
 
-export default function ButtonLink({ href, children, className, target }: ButtonLinkProps) {
+export default function ButtonLink({ href, children, className = '', target }: ButtonLinkProps) {
   const newTab = target === '_blank';
 
   return (
-    <Link href={href} className={`${BASE_CLASSES} ${className ?? ''}`.trim()} target={target} rel={newTab ? 'noopener noreferrer' : undefined}>
-      {children}
-      {newTab && <span className="sr-only"> {metaData.a11y.newTab}</span>}
+    <Link href={href} className={`${BUTTON_CLASSES} ${className}`.trim()} target={target} rel={newTab ? 'noopener noreferrer' : undefined}>
+      <span>
+        {children}
+        {newTab && <span className="sr-only"> {metaData.a11y.newTab}</span>}
+      </span>
+      <span aria-hidden="true">{newTab ? '↗' : '→'}</span>
     </Link>
   );
 }

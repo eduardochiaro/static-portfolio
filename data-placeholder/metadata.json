@@ -7,22 +7,23 @@
     "logo": "alexcoder",
     "pages": [
       {
-        "name": "Page A",
+        "name": "page a",
         "path": "/page-a"
       },
       {
-        "name": "Page B",
+        "name": "page b",
         "path": "/page-b"
       }
-    ]
+    ],
+    "place": "somewhere",
+    "timeZone": "Europe/Amsterdam"
   },
   "author": {
     "name": "Alex Coder",
     "email": "me@alexcoder.com"
   },
   "footer": {
-    "text": "Made with ♥",
-    "authorLabel": "Author",
+    "text": "Made with ♥ · static export, no server",
     "links": [
       {
         "text": "me@alexcoder.com",
@@ -35,53 +36,49 @@
     ]
   },
   "sections": {
-    "experience": "commits — experience",
-    "skills": "package.json — skills",
-    "projects": "merged pull requests",
     "bio": "about.md",
-    "readme": "README.md",
-    "awards": "tags",
+    "skills": "skills.ts",
+    "featured": "side-project/",
+    "projects": "open-source/",
+    "notes": "field-notes/",
+    "experience": "experience/",
     "languages": "locales",
+    "awards": "awards",
     "contributions": "contributions"
   },
   "home": {
     "title": "Alex Coder",
     "description": "Alex Coder - Software Engineer",
-    "branch": "main",
-    "heroTitle": "HEAD → main",
-    "experienceHeading": "git log --career",
-    "experienceLink": "git log --career · full history",
-    "notesHeading": "field notes — latest"
+    "experienceLink": "Read the resume",
+    "prompt": "whoami",
+    "skillsComment": "// sorted by level, then name",
+    "facts": []
   },
   "resume": {
     "title": "Alex Coder - Resume",
     "description": "Alex Coder - Software Engineer",
-    "section": "Resume",
-    "branch": "resume",
-    "heroTitle": "git blame --since=",
-    "heroName": "Record of work"
+    "heroName": "Record of work",
+    "prompt": "cat resume.md"
   },
   "pebble": {
     "title": "Alex Coder - Pebble",
     "description": "Custom watchface designs crafted for Pebble smartwatches.",
-    "section": "Pebble",
-    "branch": "pebble",
-    "heroTitle": "git diff --pebble",
-    "storeLink": "pebble store"
+    "storeLink": "pebble store",
+    "prompt": "ls pebble/"
   },
   "notes": {
     "title": "Alex Coder - Field Notes",
     "description": "Short notes and articles on software, tools, and things worth writing down.",
-    "section": "Field Notes",
-    "branch": "field-notes",
-    "heroTitle": "git log --notes",
-    "heroName": "Field Notes",
-    "backLink": "← field notes",
-    "committedLabel": "committed",
+    "heroName": "Field notes",
+    "backLink": "← field-notes/",
     "olderLabel": "← older",
     "newerLabel": "newer →",
-    "olderEmpty": "root commit — nothing older",
-    "newerEmpty": "HEAD — nothing newer yet"
+    "olderEmpty": "This is the first note.",
+    "newerEmpty": "This is the latest note.",
+    "publishedLabel": "field note",
+    "prompt": "ls field-notes/",
+    "contents": "contents",
+    "navHeading": "git log -2"
   },
   "errors": {
     "forbidden": {
@@ -101,20 +98,26 @@
     }
   },
   "labels": {
-    "current": "current",
-    "now": "Now",
-    "branch": "branch:",
-    "commitsLastYear": "commits in the last year",
+    "now": "now",
+    "role": "role",
+    "based": "based",
+    "since": "since",
+    "mail": "mail",
+    "code": "code",
+    "work": "work",
+    "roles": "roles",
+    "countries": "countries",
     "entry": "entry",
-    "entries": "entries"
+    "entries": "entries",
+    "commitsLastYear": "commits in the last year"
   },
   "a11y": {
     "skipLink": "Skip to main content",
     "mainNav": "Main navigation",
-    "mobileNav": "Mobile navigation",
     "noteNav": "Note navigation",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "newTab": "(opens in new tab)"
+    "newTab": "(opens in new tab)",
+    "skills": "Skills by level",
+    "toc": "On this page",
+    "home": "Home"
   }
 }

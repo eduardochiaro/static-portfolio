@@ -23,7 +23,8 @@
       "description": "Clean and professional resume template",
       "imageUrl": "https://picsum.photos/seed/resume/400/300",
       "buttonText": "Download PDF",
-      "buttonUrl": "/assets/resume-template.pdf"
+      "buttonUrl": "/assets/resume-template.pdf",
+      "label": "template"
     }
   ]
 }
