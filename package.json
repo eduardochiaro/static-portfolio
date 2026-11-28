@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "contributions": "node --env-file-if-exists=.env.local scripts/contributions.mjs public/contributions.json",
+    "prebuild": "npm run contributions || true",
     "build": "next build && rm -rf out/notes",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",

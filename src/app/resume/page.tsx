@@ -20,7 +20,7 @@ export default async function Resume() {
   const { personalInfo, skills, summary, experience, languages, awards } = resumeData;
   const { labels, a11y } = metaData;
   const page = metaData.resume;
-  const contributions = await getContributions(personalInfo.github.split('/').pop() ?? '');
+  const contributions = await getContributions();
   const contact = [
     { label: labels.mail, value: personalInfo.email, href: `mailto:${personalInfo.email}` },
     { label: labels.based, value: personalInfo.location },

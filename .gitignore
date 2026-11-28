@@ -44,3 +44,6 @@ CLAUDE.md
 .vscode/settings.json
 /src/data
 PRODUCT.md
+
+# fetched by scripts/contributions.mjs
+/public/contributions.json
