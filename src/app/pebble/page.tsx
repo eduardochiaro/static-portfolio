@@ -53,12 +53,13 @@ export default function Pebble() {
               {section.watchfaces?.map((watchface) => {
                 const size = PEBBLE_IMAGE_SIZES[watchface.type] ?? DEFAULT_IMAGE_SIZE;
                 return (
-                  <li key={watchface.title} className="reveal bg-mono-card flex flex-col items-center px-6 pt-10 pb-8">
-                    <div className={`pebble ${watchface.type}`}>
-                      <Image src={watchface.image} alt={watchface.title} width={size.w} height={size.h} />
+                  <li key={watchface.title} className="reveal bg-mono-card flex flex-col items-start px-6 pt-10 pb-8">
+                    <div className={`pebble ${watchface.type} self-center`}>
+                      {/* Decorative: the h3 below already names the watchface */}
+                      <Image src={watchface.image} alt="" width={size.w} height={size.h} />
                     </div>
-                    <h3 className="font-display mt-8 text-center text-xl font-bold tracking-tight">{watchface.title}</h3>
-                    <p className="mt-2 max-w-[36ch] text-center text-base leading-relaxed">{watchface.content}</p>
+                    <h3 className="font-display mt-8 text-xl font-bold tracking-tight">{watchface.title}</h3>
+                    <p className="mt-2 max-w-[36ch] text-base leading-relaxed">{watchface.content}</p>
                     <a href={watchface.url} target="_blank" rel="noopener noreferrer" className="link tap-target mt-auto pt-6 text-sm">
                       {page.storeLink} <span aria-hidden="true">↗</span>
                       {/* 19 identical labels are indistinguishable in a screen reader's link list */}

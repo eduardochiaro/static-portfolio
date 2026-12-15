@@ -49,7 +49,7 @@ export default function Skills({ skills }: { readonly skills: readonly SkillType
                 <span className="ml-[-2ch]">{level}: [</span>
                 {names.map((name, j) => (
                   <span key={name} className="text-accent">
-                    &apos;{name}&apos;{j < names.length - 1 ? ',' : <span className="text-mono-text">],</span>}
+                    &apos;{name}&apos;{j < names.length - 1 ? ',' : <span className="text-mono-text"> ],</span>}
                   </span>
                 ))}
               </span>

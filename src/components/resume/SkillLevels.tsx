@@ -9,7 +9,7 @@ export default function SkillLevels({ skills }: { readonly skills: readonly Skil
 
   return (
     <section className="wrap row section-y gap-y-6">
-      <SectionHeading className="self-start">{metaData.sections.skills}</SectionHeading>
+      <SectionHeading className="self-start">{metaData.sections.skillLevels}</SectionHeading>
       <div className="main grid grid-cols-3 gap-x-6 gap-y-8 lg:grid-cols-9">
         {byLevel(skills).map(([level, names], i) => (
           <dl key={level} className="reveal lg:col-span-3">

@@ -38,6 +38,7 @@
   "sections": {
     "bio": "about.md",
     "skills": "skills.ts",
+    "skillLevels": "skills/",
     "featured": "side-project/",
     "projects": "open-source/",
     "notes": "field-notes/",
@@ -88,6 +89,7 @@
     },
     "notFound": {
       "code": "404",
+      "title": "Page not found",
       "message": "Nothing lives at this address. The link may be old or mistyped.",
       "action": "Back to home"
     },

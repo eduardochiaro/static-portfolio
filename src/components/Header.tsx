@@ -16,7 +16,7 @@ export default function Header({ pages, current }: HeaderProps) {
 
   return (
     <header className="wrap row py-7 max-lg:flex max-lg:items-center max-lg:justify-between lg:items-center">
-      <Link href="/" className="lab tap-target group flex w-fit items-center gap-3" aria-label={`${header.title}, ${a11y.home}`}>
+      <Link href="/" className="lab tap-target group flex w-fit items-center gap-3 pointer-coarse:min-h-11" aria-label={`${header.title}, ${a11y.home}`}>
         <LogoIcon className="fill-mono-text group-hover:fill-accent h-[25px] w-[30px] shrink-0 transition-colors" aria-hidden="true" />
         <span className="font-display text-lg font-bold tracking-[-0.01em] max-lg:hidden">{header.logo}</span>
       </Link>

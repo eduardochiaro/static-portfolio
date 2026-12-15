@@ -136,7 +136,9 @@
   "awards": [
     {
       "title": "Best Developer of the Year",
-      "date": "2021-12-01"
+      "date": "2021-12-01",
+      "issuer": "Example Awards",
+      "url": "https://example.com"
     },
     {
       "title": "Innovation Award",

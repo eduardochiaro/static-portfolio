@@ -73,7 +73,7 @@ export default async function Note({ params }: NotePageProps) {
             ))}
           </nav>
         )}
-        <article className="note-body lg:col-[4/10]" dangerouslySetInnerHTML={{ __html: html }} />
+        <article className="note-body lg:col-[4/12] xl:col-[4/10]" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
 
       <nav className="wrap row gap-y-4 pb-16 lg:pb-28" aria-label={metaData.a11y.noteNav}>

@@ -23,7 +23,7 @@ export default function Home() {
   const latest = experience[0];
   const since = experience.reduce((min, exp) => (exp.startDate < min ? exp.startDate : min), latest?.startDate ?? '').slice(0, 4);
   const facts = [
-    latest && { label: labels.role, value: `${latest.position} @ ${latest.company}` },
+    latest && { label: labels.role, value: `${latest.position} @ ${latest.company}` }, // no-break: "@ Company" wraps as one
     { label: labels.based, value: personalInfo.location },
     since && { label: labels.since, value: since },
     ...page.facts,
@@ -35,7 +35,7 @@ export default function Home() {
         <p className="lab label">{hero.title.toLowerCase()}</p>
         <div className="main sub items-end gap-y-8">
           <div className="flex flex-col items-start gap-7 lg:col-span-5">
-            <p className="text-lead max-w-[22em]">{hero.slogan}</p>
+            <p className="text-lead max-w-[22em] text-pretty">{hero.slogan}</p>
             <div className="flex w-full flex-wrap items-center gap-x-7 gap-y-5">
               <ButtonLink href="/resume">{page.experienceLink}</ButtonLink>
               <a href={`mailto:${author.email}`} className="link tap-target">
@@ -43,7 +43,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <dl className="grid grid-cols-[4rem_minmax(0,1fr)] gap-y-2.5 gap-x-1 font-mono text-sm lg:col-span-4">
+          <dl className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-2.5 font-mono text-sm lg:col-span-4">
             {facts.map((fact) => (
               <div key={fact.label} className="contents">
                 <dt className="text-mono-text-muted">{fact.label}</dt>
